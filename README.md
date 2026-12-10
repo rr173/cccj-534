@@ -83,3 +83,20 @@ rclone copyto LOCAL.pmtiles r2:/BUCKET/REMOTE.pmtiles --progress --s3-chunk-size
 ## License
 
 The reference implementations of PMTiles are published under the BSD 3-Clause License. The PMTiles specification itself is public domain, or under a CC0 license where applicable.
+
+## Local tile editing workspace (task addition)
+
+In addition to `python/pmtiles/pmtiles/patch.py` (one-shot correction manifest →
+delivered archive), this checkout adds a reopenable, versioned local tile
+editing workspace:
+
+- library: `pmtiles.workspace` (also `pmtiles.tileworkspace` and top-level
+  `tileworkspace`), class `TileWorkspace` / alias `Workspace`;
+- one-process threaded HTTP service + stdlib client:
+  `python -m pmtiles.workspace serve --base BASE.pmtiles --root WORKDIR`;
+- atomic multi-coordinate batches with monotonic versions, pinned read-only
+  snapshots, monotonic retention start, online compaction with real space
+  reclamation, and crash-safe recovery.
+
+See [`WORKSPACE.md`](./WORKSPACE.md) for the full API/HTTP/CLI contract and the
+acceptance and crash-recovery scripts under [`verify/`](./verify/).

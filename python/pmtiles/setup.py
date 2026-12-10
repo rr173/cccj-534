@@ -19,6 +19,12 @@ setuptools.setup(
         "License :: OSI Approved :: BSD License",
         "Operating System :: OS Independent",
     ],
-    scripts=["bin/pmtiles-convert", "bin/pmtiles-serve", "bin/pmtiles-show", "bin/pmtiles-patch"],
+    scripts=[
+        "bin/pmtiles-convert",
+        "bin/pmtiles-serve",
+        "bin/pmtiles-show",
+        "bin/pmtiles-patch",
+        "bin/pmtiles-workspace",
+    ],
     requires_python=">=3.0",
 )

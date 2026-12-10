@@ -1,0 +1,28 @@
+#!/usr/bin/env python3
+"""Command line entry point for the reopenable PMTiles tile workspace.
+
+Examples
+--------
+Create/verify a workspace::
+
+    pmtiles-workspace init --base base.pmtiles --root ./field-ws
+
+Serve the workspace over HTTP (one Python process, many callers)::
+
+    pmtiles-workspace serve --base base.pmtiles --root ./field-ws \
+        --host 127.0.0.1 --port 8765 --ready-file /tmp/ws-ready.json
+"""
+
+import os
+import sys
+
+# When run directly from a checkout without an installed pmtiles package,
+# make the sibling ``pmtiles`` package importable.
+_PKG_PARENT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if _PKG_PARENT not in sys.path:
+    sys.path.insert(0, _PKG_PARENT)
+
+from pmtiles.workspace import main  # noqa: E402
+
+if __name__ == "__main__":
+    raise SystemExit(main())

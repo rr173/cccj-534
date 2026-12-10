@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pmtiles-sample"
+version = "1.0.0"
+description = "Export attribute-filtered MVT v2 samples from unmodified PMTiles v3 archives"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "BSD-3-Clause" }
+authors = [{ name = "Mapping sample export tool" }]
+keywords = ["pmtiles", "mvt", "mapbox-vector-tile", "geo", "tiles"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: GIS",
+    "License :: OSI Approved :: BSD License",
+]
+dependencies = []
+
+[project.scripts]
+pmtiles-sample = "pmtiles_sample.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["pmtiles_sample*"]
+exclude = ["tests*"]
